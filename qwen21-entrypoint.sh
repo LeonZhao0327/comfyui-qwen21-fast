@@ -21,16 +21,16 @@ echo "[Qwen21-FastBoot] Skipping 75GB LTX/Gemma downloads and custom_node git up
   mkdir -p "$MODELS_DIR/diffusion_models" "$MODELS_DIR/text_encoders" "$MODELS_DIR/vae"
 
   download_model() {
-    local subdir="$1"
-    local filename="$2"
-    local repo="Comfy-Org/Qwen-Image-2.1"
-    local remote_path="${subdir}/${filename}"
-    local dst="${MODELS_DIR}/${remote_path}"
+    local repo="$1"
+    local remote_path="$2"
+    local subdir="$3"
+    local filename="$4"
+    local dst="${MODELS_DIR}/${subdir}/${filename}"
     if [ -s "$dst" ]; then
       echo "[Qwen21-FastBoot] Already present: ${filename}"
       return 0
     fi
-    echo "[Qwen21-FastBoot] Downloading ${filename}..."
+    echo "[Qwen21-FastBoot] Downloading ${filename} from ${repo}..."
     local tmp_dir="${MODELS_DIR}/.tmp_${filename}"
     mkdir -p "$tmp_dir"
     if command -v hf >/dev/null 2>&1 && hf download "$repo" "$remote_path" --local-dir "$tmp_dir" >/dev/null 2>&1; then
@@ -45,12 +45,13 @@ echo "[Qwen21-FastBoot] Skipping 75GB LTX/Gemma downloads and custom_node git up
     echo "[Qwen21-FastBoot] Ready (curl): ${filename}"
   }
 
-  download_model "diffusion_models" "qwen_image_2.1_int8_convrot.safetensors" &
-  download_model "text_encoders" "qwen3vl_8b_int8_convrot.safetensors" &
-  download_model "text_encoders" "qwen3.5_9b_qwen_image_2.1_pe_i2i.int8_convrot.safetensors" &
-  download_model "vae" "qwen_image_2.1_vae_bf16.safetensors" &
+  download_model "Comfy-Org/Qwen-Image-2.1" "diffusion_models/qwen_image_2.1_int8_convrot.safetensors" "diffusion_models" "qwen_image_2.1_int8_convrot.safetensors" &
+  download_model "chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized" "qwen-image-2.1-step90000-INT8-ConvRot-comfy.safetensors" "diffusion_models" "qwen-image-2.1-step90000-INT8-ConvRot-comfy.safetensors" &
+  download_model "Comfy-Org/Qwen-Image-2.1" "text_encoders/qwen3vl_8b_int8_convrot.safetensors" "text_encoders" "qwen3vl_8b_int8_convrot.safetensors" &
+  download_model "Comfy-Org/Qwen-Image-2.1" "text_encoders/qwen3.5_9b_qwen_image_2.1_pe_i2i.int8_convrot.safetensors" "text_encoders" "qwen3.5_9b_qwen_image_2.1_pe_i2i.int8_convrot.safetensors" &
+  download_model "Comfy-Org/Qwen-Image-2.1" "vae/qwen_image_2.1_vae_bf16.safetensors" "vae" "qwen_image_2.1_vae_bf16.safetensors" &
   wait
-  echo "[Qwen21-FastBoot] All 4 Qwen Image 2.1 models ready!"
+  echo "[Qwen21-FastBoot] All 5 Qwen Image 2.1 models (Official + Uncensored step90000) ready!"
 ) &
 
 exec /start.sh
