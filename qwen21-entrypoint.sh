@@ -18,7 +18,7 @@ echo "[Qwen21-FastBoot] Skipping 75GB LTX/Gemma downloads and custom_node git up
     [ -d "$MODELS_DIR" ] && break
     sleep 1
   done
-  mkdir -p "$MODELS_DIR/diffusion_models" "$MODELS_DIR/text_encoders" "$MODELS_DIR/vae"
+  mkdir -p "$MODELS_DIR/diffusion_models" "$MODELS_DIR/text_encoders" "$MODELS_DIR/vae" "$MODELS_DIR/loras"
 
   download_model() {
     local repo="$1"
@@ -47,11 +47,12 @@ echo "[Qwen21-FastBoot] Skipping 75GB LTX/Gemma downloads and custom_node git up
 
   download_model "Comfy-Org/Qwen-Image-2.1" "diffusion_models/qwen_image_2.1_int8_convrot.safetensors" "diffusion_models" "qwen_image_2.1_int8_convrot.safetensors" &
   download_model "chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized" "qwen-image-2.1-step90000-INT8-ConvRot-comfy.safetensors" "diffusion_models" "qwen-image-2.1-step90000-INT8-ConvRot-comfy.safetensors" &
+  download_model "chatrlabs/Qwen-Image-2.1-Uncensored-Omni-LoRA-v0.1" "chatrlabs-omni-turbo-8step-fp32.safetensors" "loras" "chatrlabs-omni-turbo-8step-fp32.safetensors" &
   download_model "Comfy-Org/Qwen-Image-2.1" "text_encoders/qwen3vl_8b_int8_convrot.safetensors" "text_encoders" "qwen3vl_8b_int8_convrot.safetensors" &
   download_model "Comfy-Org/Qwen-Image-2.1" "text_encoders/qwen3.5_9b_qwen_image_2.1_pe_i2i.int8_convrot.safetensors" "text_encoders" "qwen3.5_9b_qwen_image_2.1_pe_i2i.int8_convrot.safetensors" &
   download_model "Comfy-Org/Qwen-Image-2.1" "vae/qwen_image_2.1_vae_bf16.safetensors" "vae" "qwen_image_2.1_vae_bf16.safetensors" &
   wait
-  echo "[Qwen21-FastBoot] All 5 Qwen Image 2.1 models (Official + Uncensored step90000) ready!"
+  echo "[Qwen21-FastBoot] All 6 Qwen Image 2.1 models (Official + Uncensored step90000 + 8-step Turbo LoRA) ready!"
 ) &
 
 exec /start.sh
