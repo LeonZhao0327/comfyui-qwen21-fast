@@ -1,0 +1,6 @@
+FROM huchukato/comfyui-qwenvl-runpod:ltx25-qwen21
+
+COPY minimax-h3-entrypoint.sh /usr/local/bin/minimax-h3-entrypoint.sh
+RUN chmod +x /usr/local/bin/minimax-h3-entrypoint.sh
+
+ENTRYPOINT ["/usr/local/bin/minimax-h3-entrypoint.sh"]
